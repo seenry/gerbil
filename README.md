@@ -37,7 +37,7 @@ fetches its own source from GitHub on first use. Requires `git`,
 [`uv`](https://astral.sh/uv), and `docker` (or `podman`).
 
 ```console
-curl -fsSL https://raw.githubusercontent.com/shwestrick/gerbil/main/bin/gerbil \
+curl -fsSL https://raw.githubusercontent.com/seenry/gerbil/main/bin/gerbil \
      -o ~/.local/bin/gerbil && chmod +x ~/.local/bin/gerbil
 ```
 

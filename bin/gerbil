@@ -3,7 +3,7 @@
 #
 # Install: copy this single file onto your PATH (it is self-contained; the
 # gerbil source is fetched on first use). For example:
-#   curl -fsSL https://raw.githubusercontent.com/shwestrick/gerbil/main/bin/gerbil \
+#   curl -fsSL https://raw.githubusercontent.com/seenry/gerbil/main/bin/gerbil \
 #       -o ~/.local/bin/gerbil && chmod +x ~/.local/bin/gerbil
 #
 # Commands:
@@ -28,7 +28,7 @@
 set -euo pipefail
 
 GERBIL_HOME="${GERBIL_HOME:-$HOME/.gerbil}"
-REPO_URL="${GERBIL_REPO_URL:-https://github.com/shwestrick/gerbil}"
+REPO_URL="${GERBIL_REPO_URL:-https://github.com/seenry/gerbil}"
 REPO_DIR="$GERBIL_HOME/repo"            # cache clone, used for fetching
 VERSIONS_DIR="$GERBIL_HOME/versions"    # versions/<commit>/ source checkouts
 CURRENT_FILE="$GERBIL_HOME/current"     # holds the active commit hash
