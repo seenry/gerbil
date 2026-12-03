@@ -9,6 +9,7 @@ ralph chains). Right: the selected session's details. Keys:
   n  name / rename it (empty clears the name)
   d  delete it and everything below it (confirmed first)
   R  refresh,  q  quit
+  j/k  down/up (vim-style; the arrow keys work too)
 
 A thin shell: all logic is in sessions_tree.py. Resume and grab are handed
 back to the caller (cli.cmd_tree) as the app's return value, because both
@@ -92,6 +93,17 @@ class ConfirmScreen(ModalScreen[bool]):
         self.dismiss(False)
 
 
+class ForestTree(Tree):
+    """The session Tree plus vim-style j/k movement. Bound on the widget,
+    not the app, so the keys mean "move" only while the forest has focus --
+    never inside the rename dialog's Input."""
+
+    BINDINGS = [
+        Binding("j", "cursor_down", "down", show=False),
+        Binding("k", "cursor_up", "up", show=False),
+    ]
+
+
 class TreeApp(App[tuple[str, str] | None]):
     """Returns ("resume", log path) / ("grab", run name) / None."""
 
@@ -119,7 +131,7 @@ class TreeApp(App[tuple[str, str] | None]):
 
     def compose(self) -> ComposeResult:
         with Horizontal():
-            yield Tree("sessions", id="forest")
+            yield ForestTree("sessions", id="forest")
             with VerticalScroll(id="details-scroll"):
                 yield Static("", id="details")
         yield Static("", id="status")

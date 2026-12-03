@@ -198,6 +198,14 @@ def test_tui():
 
             goto("gerbil-02-kid-a")
             await pilot.pause()
+            line = tree.cursor_line
+            await pilot.press("j")
+            await pilot.pause()
+            moved_down = tree.cursor_line == line + 1
+            await pilot.press("k")
+            await pilot.pause()
+            check("j/k move the cursor down/up",
+                  moved_down and tree.cursor_line == line, str(tree.cursor_line))
             details = str(app.query_one("#details").render())
             check("details pane shows the selection",
                   "gerbil-02-kid-a" in details and "role x" in details, details[:300])

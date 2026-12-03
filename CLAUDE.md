@@ -318,7 +318,7 @@ archive copy in `~/.gerbil/sessions/` is kept regardless).
   [--max-agent-children N] [--max-agents N]] [--agents-config FILE]`
   (supervisor mode, optionally under a project agent plan: see docs/agents.md)
 - `gerbil tree [--at DIR] [--plain]` — browse ~/.gerbil/sessions/ as trees
-  (sub-agents, resume continuations, ralph chains); `r` resume, `g` grab,
+  (sub-agents, resume continuations, ralph chains); `j`/`k` move, `r` resume, `g` grab,
   `n` name (labels.json sidecar — logs stay append-only), `d` delete a
   subtree's archive files (refused while any of it is live). Resuming a
   sub-agent log is refused (`cmd_resume` too); resuming a tree root
